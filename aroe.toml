@@ -1,0 +1,17 @@
+[deployment]
+ollama_url = "http://127.0.0.1:11434"
+ollama_timeout_seconds = 3.0
+refresh_seconds = 5.0
+cpu_slots = 2
+
+[[deployment.gpus]]
+nvml_index = 0
+slots = 1
+
+[app]
+allowed_models = ["qwen2.5:3b"]
+allowed_tools = []
+max_ram_bytes = 4294967296
+max_vram_bytes = 3221225472
+max_concurrent_runs = 2
+max_concurrent_runs_per_user = 1
