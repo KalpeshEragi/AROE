@@ -2,7 +2,7 @@
 
 AROE is an API-first service for orchestrating AI workloads. Module 1 loads one app's policy and tracks the deployment's shared resources.
 
-## Run Module 1 locally
+## Run the API locally
 
 Run these commands from the repository root with Python 3.11 or newer.
 
@@ -18,12 +18,21 @@ Edit [aroe.toml](aroe.toml) or set `AROE_CONFIG` to the path of another TOML fil
 
 Choose app model names that match your Ollama installation and put tool identifiers in `allowed_tools`. App memory ceilings are in bytes. The app run limits apply across all users and per user, respectively. Startup reads the policy and polls Ollama without allocating model memory.
 
+## Submit a run
+
+```powershell
+curl.exe -X POST http://127.0.0.1:8000/runs -F "question=Does the amendment extend the deadline?" -F "files=@policy.pdf" -F "files=@amendment.pdf"
+```
+
+The response has one run ID and a separate input item for the question and each PDF. Question-only submissions can omit `files`. The `[intake]` configuration defaults to eight files per request and 20 MiB per file. Accepted inputs stay on disk under `.aroe/runs` by default. Intake checks the PDF header. Module 4 will parse the document content.
+
 ## Repository layout
 
 | Path | Purpose |
 | --- | --- |
 | [src/aroe/api](src/aroe/api/README.md) | FastAPI startup and HTTP endpoints. |
 | [src/aroe/config](src/aroe/config/README.md) | Deployment and app settings. |
+| [src/aroe/intake](src/aroe/intake/README.md) | Input validation, metadata, and run storage. |
 | [src/aroe/resources](src/aroe/resources/README.md) | Shared snapshots, worker capacity, and monitoring. |
 | [src/aroe/integrations](src/aroe/integrations/README.md) | Ollama and machine telemetry adapters. |
 | [tests](tests/README.md) | Startup, refresh, and recovery checks. |
