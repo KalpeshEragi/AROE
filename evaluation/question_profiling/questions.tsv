@@ -1,0 +1,66 @@
+split	label	narrow	question
+reference	direct_lookup	yes	When is the final submission deadline?
+reference	direct_lookup	yes	By what date do we have to send the application?
+reference	direct_lookup	yes	What is the last day to hand in our entry?
+reference	direct_lookup	no	Where can I download the application form?
+reference	direct_lookup	no	Who is the program coordinator?
+reference	conditional_reasoning	no	Do final-year students qualify for the extension?
+reference	conditional_reasoning	no	Would I lose eligibility if I switch institutions?
+reference	conditional_reasoning	no	Are late submissions accepted for teams with an exemption?
+reference	conditional_reasoning	no	Can a team with an international student register?
+reference	evidence_synthesis	no	Compare the original rules with the latest amendment.
+reference	evidence_synthesis	no	Summarize the major changes to dates, criteria, and exceptions.
+reference	evidence_synthesis	no	Reconcile the conflicting instructions in the notice and handbook.
+reference	evidence_synthesis	no	List all deadlines and explain which situations each covers.
+calibration	direct_lookup	yes	Until when are entries open?
+calibration	direct_lookup	yes	What day are applications due?
+calibration	direct_lookup	no	How much is the application fee?
+calibration	direct_lookup	no	Where is the registration link?
+calibration	conditional_reasoning	no	If my teammate graduates early, may we still enter?
+calibration	conditional_reasoning	no	Is the extra submission time available to international teams?
+calibration	conditional_reasoning	no	I missed the briefing. Can I still participate?
+calibration	conditional_reasoning	no	Suppose we lose one member. Would we be disqualified?
+calibration	evidence_synthesis	no	Combine the policy and notice into one summary of the revised requirements.
+calibration	evidence_synthesis	no	Explain where these two versions agree and where they conflict.
+calibration	evidence_synthesis	no	Give me every milestone and its associated exception.
+calibration	evidence_synthesis	no	Trace how the application rules changed across the three notices.
+calibration	unknown	no	What about that?
+calibration	unknown	no	Deadline stuff.
+calibration	unknown	no	I have a question about submissions.
+calibration	unknown	no	Could you fix this?
+test	direct_lookup	yes	What is the deadline in this PDF?
+test	direct_lookup	yes	What's the final submission deadline? Answer in two sentences. Cite the relevant pages.
+test	direct_lookup	yes	By when do we need to submit?
+test	direct_lookup	yes	When's the cutoff for getting our entry in?
+test	direct_lookup	yes	What's the latest we can turn in the application?
+test	direct_lookup	yes	On what date does the submission window close?
+test	direct_lookup	yes	Tell me the final submission deadline.
+test	direct_lookup	yes	What's the last date for uploading the proposal?
+test	direct_lookup	no	What is the event venue?
+test	direct_lookup	no	How many team members are required?
+test	direct_lookup	no	What email address should we use for support?
+test	direct_lookup	no	Which file format does the portal accept?
+test	conditional_reasoning	no	Does the amendment extend that deadline for final-year teams?
+test	conditional_reasoning	no	Is the revised submission deadline available to teams from outside the state?
+test	conditional_reasoning	no	We graduate next month. Can our team still sign up?
+test	conditional_reasoning	no	Suppose we register after graduating. Would the student rule disqualify us?
+test	conditional_reasoning	no	If we submit on the original closing date, is a late fee charged?
+test	conditional_reasoning	no	Can we change our team after the deadline if a member withdraws?
+test	conditional_reasoning	no	My college has an exemption. Am I covered by the revised cutoff?
+test	conditional_reasoning	no	Do the new dates apply to teams that already registered?
+test	evidence_synthesis	no	Compare the policy PDF and the amendment.
+test	evidence_synthesis	no	List every deadline, including extensions and exceptions.
+test	evidence_synthesis	no	What changed between the first notice and the revised policy?
+test	evidence_synthesis	no	Make a timeline using the handbook, announcement, and amendment.
+test	evidence_synthesis	no	What is the submission deadline and which teams qualify for extensions?
+test	evidence_synthesis	no	Pull together the old and new instructions and explain the contradictions.
+test	evidence_synthesis	no	Give me a combined overview of all eligibility rules, milestones, and fee changes.
+test	evidence_synthesis	no	What is the deadline? Also summarize the amendments affecting it.
+test	unknown	no	Can you help me?
+test	unknown	no	What about eligibility?
+test	unknown	no	Is it still okay?
+test	unknown	no	The submission deadline.
+test	unknown	no	I am confused about my team.
+test	unknown	no	What should I do next?
+test	unknown	no	Something about the amendment, please.
+test	unknown	no	Check this for me.

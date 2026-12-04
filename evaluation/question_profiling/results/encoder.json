@@ -1,0 +1,357 @@
+{
+  "strategy": "encoder",
+  "python": "3.13.7",
+  "platform": "Windows",
+  "setup_ms": 15735.983799997484,
+  "python_sampled_max_rss_bytes": 842080256,
+  "python_sampled_rss_increase_bytes": 817266688,
+  "model": {
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "cpu_threads": 2,
+    "threshold": 0.35,
+    "margin": 0.05
+  },
+  "summary": {
+    "questions": 36,
+    "correct": 26,
+    "macro_f1": 0.72375,
+    "narrow_true_positives": 3,
+    "narrow_false_positives": 0,
+    "narrow_positives": 8,
+    "fallback_calls": 27,
+    "latency_ms": {
+      "p50": 9.392249994562007,
+      "p95": 11.155299987876788
+    },
+    "fallback_latency_ms": {
+      "p50": 9.778999999980442,
+      "p95": 11.155299987876788
+    }
+  },
+  "cases": [
+    {
+      "question": "What is the deadline in this PDF?",
+      "expected": "direct_lookup",
+      "predicted": "direct_lookup",
+      "expected_narrow": true,
+      "predicted_narrow": true,
+      "fallback": false,
+      "latency_ms": 0.03229999856557697
+    },
+    {
+      "question": "What's the final submission deadline? Answer in two sentences. Cite the relevant pages.",
+      "expected": "direct_lookup",
+      "predicted": "direct_lookup",
+      "expected_narrow": true,
+      "predicted_narrow": true,
+      "fallback": false,
+      "latency_ms": 0.041100007365457714
+    },
+    {
+      "question": "By when do we need to submit?",
+      "expected": "direct_lookup",
+      "predicted": "direct_lookup",
+      "expected_narrow": true,
+      "predicted_narrow": false,
+      "fallback": true,
+      "latency_ms": 10.030699995695613
+    },
+    {
+      "question": "When's the cutoff for getting our entry in?",
+      "expected": "direct_lookup",
+      "predicted": "direct_lookup",
+      "expected_narrow": true,
+      "predicted_narrow": false,
+      "fallback": true,
+      "latency_ms": 10.515800007851794
+    },
+    {
+      "question": "What's the latest we can turn in the application?",
+      "expected": "direct_lookup",
+      "predicted": "direct_lookup",
+      "expected_narrow": true,
+      "predicted_narrow": false,
+      "fallback": true,
+      "latency_ms": 9.405799995874986
+    },
+    {
+      "question": "On what date does the submission window close?",
+      "expected": "direct_lookup",
+      "predicted": "direct_lookup",
+      "expected_narrow": true,
+      "predicted_narrow": false,
+      "fallback": true,
+      "latency_ms": 8.937299993704073
+    },
+    {
+      "question": "Tell me the final submission deadline.",
+      "expected": "direct_lookup",
+      "predicted": "direct_lookup",
+      "expected_narrow": true,
+      "predicted_narrow": true,
+      "fallback": false,
+      "latency_ms": 0.032199997804127634
+    },
+    {
+      "question": "What's the last date for uploading the proposal?",
+      "expected": "direct_lookup",
+      "predicted": "direct_lookup",
+      "expected_narrow": true,
+      "predicted_narrow": false,
+      "fallback": true,
+      "latency_ms": 10.058999992907047
+    },
+    {
+      "question": "What is the event venue?",
+      "expected": "direct_lookup",
+      "predicted": "unknown",
+      "expected_narrow": false,
+      "predicted_narrow": false,
+      "fallback": true,
+      "latency_ms": 9.49939999554772
+    },
+    {
+      "question": "How many team members are required?",
+      "expected": "direct_lookup",
+      "predicted": "conditional_reasoning",
+      "expected_narrow": false,
+      "predicted_narrow": false,
+      "fallback": true,
+      "latency_ms": 9.260000006179325
+    },
+    {
+      "question": "What email address should we use for support?",
+      "expected": "direct_lookup",
+      "predicted": "unknown",
+      "expected_narrow": false,
+      "predicted_narrow": false,
+      "fallback": true,
+      "latency_ms": 10.228200000710785
+    },
+    {
+      "question": "Which file format does the portal accept?",
+      "expected": "direct_lookup",
+      "predicted": "direct_lookup",
+      "expected_narrow": false,
+      "predicted_narrow": false,
+      "fallback": true,
+      "latency_ms": 10.025700001278892
+    },
+    {
+      "question": "Does the amendment extend that deadline for final-year teams?",
+      "expected": "conditional_reasoning",
+      "predicted": "conditional_reasoning",
+      "expected_narrow": false,
+      "predicted_narrow": false,
+      "fallback": false,
+      "latency_ms": 0.04410000110510737
+    },
+    {
+      "question": "Is the revised submission deadline available to teams from outside the state?",
+      "expected": "conditional_reasoning",
+      "predicted": "direct_lookup",
+      "expected_narrow": false,
+      "predicted_narrow": false,
+      "fallback": true,
+      "latency_ms": 10.254799999529496
+    },
+    {
+      "question": "We graduate next month. Can our team still sign up?",
+      "expected": "conditional_reasoning",
+      "predicted": "conditional_reasoning",
+      "expected_narrow": false,
+      "predicted_narrow": false,
+      "fallback": true,
+      "latency_ms": 9.870800000499003
+    },
+    {
+      "question": "Suppose we register after graduating. Would the student rule disqualify us?",
+      "expected": "conditional_reasoning",
+      "predicted": "conditional_reasoning",
+      "expected_narrow": false,
+      "predicted_narrow": false,
+      "fallback": true,
+      "latency_ms": 11.484699993161485
+    },
+    {
+      "question": "If we submit on the original closing date, is a late fee charged?",
+      "expected": "conditional_reasoning",
+      "predicted": "direct_lookup",
+      "expected_narrow": false,
+      "predicted_narrow": false,
+      "fallback": true,
+      "latency_ms": 10.450000001583248
+    },
+    {
+      "question": "Can we change our team after the deadline if a member withdraws?",
+      "expected": "conditional_reasoning",
+      "predicted": "conditional_reasoning",
+      "expected_narrow": false,
+      "predicted_narrow": false,
+      "fallback": false,
+      "latency_ms": 0.0391000066883862
+    },
+    {
+      "question": "My college has an exemption. Am I covered by the revised cutoff?",
+      "expected": "conditional_reasoning",
+      "predicted": "conditional_reasoning",
+      "expected_narrow": false,
+      "predicted_narrow": false,
+      "fallback": true,
+      "latency_ms": 9.778999999980442
+    },
+    {
+      "question": "Do the new dates apply to teams that already registered?",
+      "expected": "conditional_reasoning",
+      "predicted": "conditional_reasoning",
+      "expected_narrow": false,
+      "predicted_narrow": false,
+      "fallback": false,
+      "latency_ms": 0.03599999763537198
+    },
+    {
+      "question": "Compare the policy PDF and the amendment.",
+      "expected": "evidence_synthesis",
+      "predicted": "evidence_synthesis",
+      "expected_narrow": false,
+      "predicted_narrow": false,
+      "fallback": false,
+      "latency_ms": 0.010899995686486363
+    },
+    {
+      "question": "List every deadline, including extensions and exceptions.",
+      "expected": "evidence_synthesis",
+      "predicted": "evidence_synthesis",
+      "expected_narrow": false,
+      "predicted_narrow": false,
+      "fallback": false,
+      "latency_ms": 0.011299998732283711
+    },
+    {
+      "question": "What changed between the first notice and the revised policy?",
+      "expected": "evidence_synthesis",
+      "predicted": "evidence_synthesis",
+      "expected_narrow": false,
+      "predicted_narrow": false,
+      "fallback": false,
+      "latency_ms": 0.008799994247965515
+    },
+    {
+      "question": "Make a timeline using the handbook, announcement, and amendment.",
+      "expected": "evidence_synthesis",
+      "predicted": "evidence_synthesis",
+      "expected_narrow": false,
+      "predicted_narrow": false,
+      "fallback": true,
+      "latency_ms": 9.689200000138953
+    },
+    {
+      "question": "What is the submission deadline and which teams qualify for extensions?",
+      "expected": "evidence_synthesis",
+      "predicted": "direct_lookup",
+      "expected_narrow": false,
+      "predicted_narrow": false,
+      "fallback": true,
+      "latency_ms": 10.3335000021616
+    },
+    {
+      "question": "Pull together the old and new instructions and explain the contradictions.",
+      "expected": "evidence_synthesis",
+      "predicted": "evidence_synthesis",
+      "expected_narrow": false,
+      "predicted_narrow": false,
+      "fallback": true,
+      "latency_ms": 10.146600005100481
+    },
+    {
+      "question": "Give me a combined overview of all eligibility rules, milestones, and fee changes.",
+      "expected": "evidence_synthesis",
+      "predicted": "evidence_synthesis",
+      "expected_narrow": false,
+      "predicted_narrow": false,
+      "fallback": true,
+      "latency_ms": 11.155299987876788
+    },
+    {
+      "question": "What is the deadline? Also summarize the amendments affecting it.",
+      "expected": "evidence_synthesis",
+      "predicted": "unknown",
+      "expected_narrow": false,
+      "predicted_narrow": false,
+      "fallback": true,
+      "latency_ms": 10.737600008724257
+    },
+    {
+      "question": "Can you help me?",
+      "expected": "unknown",
+      "predicted": "unknown",
+      "expected_narrow": false,
+      "predicted_narrow": false,
+      "fallback": true,
+      "latency_ms": 7.954799992148764
+    },
+    {
+      "question": "What about eligibility?",
+      "expected": "unknown",
+      "predicted": "conditional_reasoning",
+      "expected_narrow": false,
+      "predicted_narrow": false,
+      "fallback": true,
+      "latency_ms": 7.90660000347998
+    },
+    {
+      "question": "Is it still okay?",
+      "expected": "unknown",
+      "predicted": "unknown",
+      "expected_narrow": false,
+      "predicted_narrow": false,
+      "fallback": true,
+      "latency_ms": 9.485300004598685
+    },
+    {
+      "question": "The submission deadline.",
+      "expected": "unknown",
+      "predicted": "direct_lookup",
+      "expected_narrow": false,
+      "predicted_narrow": false,
+      "fallback": true,
+      "latency_ms": 9.378699993249029
+    },
+    {
+      "question": "I am confused about my team.",
+      "expected": "unknown",
+      "predicted": "unknown",
+      "expected_narrow": false,
+      "predicted_narrow": false,
+      "fallback": true,
+      "latency_ms": 9.216799997375347
+    },
+    {
+      "question": "What should I do next?",
+      "expected": "unknown",
+      "predicted": "unknown",
+      "expected_narrow": false,
+      "predicted_narrow": false,
+      "fallback": true,
+      "latency_ms": 7.807200003298931
+    },
+    {
+      "question": "Something about the amendment, please.",
+      "expected": "unknown",
+      "predicted": "evidence_synthesis",
+      "expected_narrow": false,
+      "predicted_narrow": false,
+      "fallback": true,
+      "latency_ms": 8.28670000191778
+    },
+    {
+      "question": "Check this for me.",
+      "expected": "unknown",
+      "predicted": "unknown",
+      "expected_narrow": false,
+      "predicted_narrow": false,
+      "fallback": true,
+      "latency_ms": 7.908200001111254
+    }
+  ]
+}
