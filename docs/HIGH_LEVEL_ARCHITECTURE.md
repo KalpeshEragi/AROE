@@ -34,7 +34,7 @@ User Input → Input Profiling → Pipeline Selection & Planning → Resource Ma
 Help the planner identify document requests where trying retrieval could reduce the context sent to the model.
 
 - For v1, apply the check to document lookups with an available document token estimate. Requests without document context skip this check. Image, audio, video, and structured-data inputs still go through profiling for routing.
-- Match the question against a small set of supported narrow lookup patterns drawn from the demo workload. Start with the final submission deadline. Match the request as a whole so broad questions such as “List every deadline, including extensions and exceptions” do not trigger on a shared keyword.
+- Match the question against a small set of supported narrow lookup patterns covered by the document lookup tests. Start with the final submission deadline. Match the request as a whole so broad questions such as “List every deadline, including extensions and exceptions” do not trigger on a shared keyword.
 - If the document meets the configurable retrieval threshold and the question matches a supported lookup, emit `consider_retrieval`. For an evaluated document request that fails either check, emit `unknown`.
 - The retrieval threshold is the minimum document size in tokens at which the profiler starts suggesting retrieval for supported lookups. Determine the value by comparing full-context and retrieval routes across document sizes. The planner uses the hint when choosing a route and can widen the search when the retrieved evidence is insufficient.
 - Benchmark answer correctness and supporting evidence, model input tokens, and end-to-end latency including retrieval. Use both a narrow lookup and a broad request against the same document to demonstrate that input size alone does not determine the route.
@@ -71,7 +71,7 @@ Give Stage 3 a provisional resource estimate when it can help compare candidate 
 
 **Dependency and handoff.** Workload metadata can be collected alongside other profiling checks. Candidate-specific estimates use Stage 3's configuration and any available measurements from Stage 5. Stage 4 uses current capacity to make the admission decision.
 
-**First-build scope.** Use the conservative, supported-model estimate in 4.1 for the document demo. A separate calibrated resource estimator can follow after runtime measurements are available.
+**First-build scope.** Use the conservative, supported-model estimate in 4.1 for document requests. A separate calibrated resource estimator can follow after runtime measurements are available.
 
 ## Phase 3 — Pipeline Selection & Planning
 
@@ -159,7 +159,7 @@ Select and combine execution strategies based on the requested outcome and the a
 
 **Output.** The selected strategies and their operations for the task graph. For a request to compare a chart with a handbook, the graph can interpret the chart using a multimodal model and retrieve relevant handbook passages in parallel. A final LLM operation combines the two results.
 
-**Execution order.** Strategy selection can contribute to the draft graph in 3.5 before 3.6 analyzes its critical path. Mark a strategy supported once its execution path has been verified in the hackathon build.
+**Execution order.** Strategy selection can contribute to the draft graph in 3.5 before 3.6 analyzes its critical path. Mark a strategy supported after an integration test exercises its execution path.
 
 ## Phase 4 — Resource Management & Scheduling
 
@@ -178,7 +178,7 @@ Before dispatching an inference task, check whether it fits on the target device
 
 **Concurrency.** Check capacity and commit the reservation atomically so concurrent requests cannot claim the same memory. Account for resident weights and active allocations only once when reconciling telemetry with reservations.
 
-**V1 demo.** Use one local runtime and a supported model with a conservative memory estimate. Show two concurrent short requests running together when both fit, then show the second request queueing when their combined memory would exceed the budget. Confirm that it can proceed after the first task releases its reservation.
+**Admission test.** Use one local runtime and a supported model with a conservative memory estimate. Submit two concurrent short requests. Verify that both run when they fit and that the second queues when their combined memory exceeds the budget. Confirm that it can proceed after the first task releases its reservation.
 
 ### 4.2 Deadline-aware scheduling
 
@@ -256,9 +256,9 @@ Format and deliver the terminal outcome. Use the caller's requested format from 
 
 **Dependency.** Formatting preferences can be prepared as soon as Stage 1 supplies them. Final delivery waits for the terminal outcome from Stage 5.
 
-## First-build demonstration
+## Document retrieval integration test
 
-Run a document question that begins with narrow retrieval. If the initial evidence is insufficient, widen retrieval once and reuse the document extraction. The demo passes when AROE returns a supported answer with its evidence or, if usable evidence remains incomplete, a clear partial result. If no usable result remains, return a clear failure. The execution record should show why it continued or stopped and whether it reused completed work.
+Run a document question that begins with narrow retrieval. If the initial evidence is insufficient, widen retrieval once and reuse the document extraction. The test passes when AROE returns a supported answer with its evidence or, if usable evidence remains incomplete, a clear partial result. If no usable result remains, return a clear failure. The execution record should show why it continued or stopped and whether it reused completed work.
 
 ## Runtime example and routing decisions
 
@@ -277,17 +277,17 @@ The policy comparison below illustrates dependencies. Each branch can advance wh
 | **9. A candidate answer is available** | **5.6** checks whether the cited passages support the answer. **5.7** combines that verdict with remaining work and time, cost, and retry budgets. It can stop, request wider retrieval through **5.3**, or escalate through **5.5**. | Any new work returns to row 7 for scheduling. A stronger model is useful when reasoning is the issue; an absent applicability clause calls for finding more evidence. |
 | **10. A terminal decision exists** | **Stage 6 · Output** returns the answer and supporting references, a partial result explaining what remains unresolved, or a failure reason. | Final delivery waits for the stopping decision. |
 
-| What the PS asks | How AROE answers it |
+| Routing decision | Decision criteria |
 | --- | --- |
 | **“Which model should run?”** | **3.2–3.4** select among feasible models using task requirements, context fit, available memory, and expected completion time. The trace records why the chosen model won. |
 | **“Whether retrieval is necessary”** | **2.1, 3.1, 3.7** decide whether to add a retrieval node. The same PDF might need one passage for a deadline lookup or broader context for a summary. |
-| **“Whether vision/audio processing is required”** | **Stage 1** identifies the inputs. **3.7** uses the requested outcome to decide whether an image or audio processor belongs in the graph. Detecting an attachment alone doesn’t demonstrate that decision. |
+| **“Whether vision/audio processing is required”** | **Stage 1** identifies the inputs. **3.7** uses the requested outcome to decide whether an image or audio processor belongs in the graph. |
 | **“Whether an external tool should be invoked”** | **3.5/3.7** can add a tool node when the task calls for it. For example, if a request asks for a total from a CSV, AROE could invoke a table-processing tool and pass its computed result to the answer model. |
-| **“Whether another model should verify the result”** | **5.6** checks the answer against the evidence. **One detail to make explicit:** when that check leaves a material uncertainty, the planner can add a verifier-model node if budget permits. Verification checks an existing answer. **5.5** escalation can instead ask a stronger model to produce a better one. |
-| **“How much computational budget should be allocated”** | **2.2/2.4** estimate demand, **3.1/3.5** set context and planning depth, and **4.1** admits work that fits. Record the budget decision and actual usage so we can show why an easy request consumed less. |
+| **“Whether another model should verify the result”** | **5.6** checks the answer against the evidence. When that check leaves a material uncertainty, the planner can add a verifier-model node if budget permits. Verification checks an existing answer. **5.5** escalation can instead ask a stronger model to produce a better one. |
+| **“How much computational budget should be allocated”** | **2.2/2.4** estimate demand, **3.1/3.5** set context and planning depth, and **4.1** admits work that fits. Record the budget decision and actual usage to compare estimated and observed demand across requests. |
 | **“When the system should stop reasoning”** | **5.7** stops when the answer meets its evidence criteria or further work exceeds budget. If the evidence remains insufficient, **Stage 6** returns a partial answer that identifies the gap. |
 
-| Request or condition | What the evaluator should see |
+| Request or condition | Expected execution trace |
 | --- | --- |
 | A short question the small model can answer directly | One model call, a quality check, then stop. |
 | “What is the deadline in this PDF?” | Retrieve the relevant passage, answer with a citation, then stop if supported. |
