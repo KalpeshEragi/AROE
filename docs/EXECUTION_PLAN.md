@@ -23,4 +23,4 @@ The reference request compares a policy PDF with an amendment and asks whether a
 - Connect the dashboard to recorded run events. Check that concurrent requests, queue delays, graph revisions, and worker reassignment can be traced to individual tasks. Verify authentication, run ownership, and quotas before enabling external live inference.
 - Replay direct-answer, single-document lookup, and two-document comparison requests. Exercise extraction, retrieval, and inference through their real execution paths. Check confidence estimates against labeled evidence and report correctness, per-user latency, total workload time, token usage, and monetary cost where pricing applies. Record regressions alongside gains.
 
-All ten modules are planned. Record a passing test, trace, or benchmark when marking a module complete.
+Module 2 verification is covered by [multipart intake tests](../tests/test_intake.py). They submit a question with two PDFs, check that each original can be reopened, and verify rejected uploads leave no partial run. Record a passing test, trace, or benchmark when marking subsequent modules complete.
