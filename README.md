@@ -26,6 +26,8 @@ curl.exe -X POST http://127.0.0.1:8000/runs -F "question=Does the amendment exte
 
 The response has one run ID and a separate input item for the question and each PDF. Question-only submissions can omit `files`. The `[intake]` configuration defaults to eight files per request and 20 MiB per file. Accepted inputs stay on disk under `.aroe/runs` by default. Intake checks the PDF header. Module 4 will parse the document content.
 
+Set `[profiling].classifier_model` in `aroe.toml` to configure the intent model used by the internal question profiler. Deployments can reuse an execution model or select a dedicated classifier. See the [profiling guide](src/aroe/profiling/README.md#use-an-intent-model).
+
 ## Repository layout
 
 | Path | Purpose |

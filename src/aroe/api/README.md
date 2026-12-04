@@ -3,7 +3,7 @@
 | File | Purpose and functions |
 | --- | --- |
 | `__init__.py` | Marks the API package. |
-| `main.py` | Creates the app. `lifespan()` loads settings, initializes the run store, starts the monitor before serving requests, and closes it at shutdown. |
+| `main.py` | Creates the app. `lifespan()` loads settings, initializes the run store and configured question profiler, and manages the resource monitor and classifier HTTP client. |
 | `routes.py` | Defines Module 1 routes. `get_resources()` returns the configured app policy and cached snapshot. |
 | `runs.py` | Defines the Module 2 route. `create_run()` sends the question and files to the intake store and maps rejected inputs to HTTP errors. |
 | `README.md` | Documents the API package and routes. |

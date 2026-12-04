@@ -65,10 +65,16 @@ class IntakeSettings(SettingsSection):
     max_file_bytes: PositiveInt = 20 * 1024 * 1024
 
 
+class ProfilingSettings(SettingsSection):
+    classifier_model: Name | None = None
+    classifier_timeout_seconds: Seconds = 10.0
+
+
 class Settings(SettingsSection):
     deployment: DeploymentSettings
     app: AppSettings
     intake: IntakeSettings = Field(default_factory=IntakeSettings)
+    profiling: ProfilingSettings = Field(default_factory=ProfilingSettings)
 
 
 def load_settings() -> Settings:

@@ -20,3 +20,8 @@ max_concurrent_runs_per_user = 1
 run_directory = ".aroe/runs"
 max_files = 8
 max_file_bytes = 20971520
+
+[profiling]
+# Set to the exact name of an installed Ollama model to enable model classification.
+# classifier_model = "qwen3.5:4b"
+classifier_timeout_seconds = 10.0
