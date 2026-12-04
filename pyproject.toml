@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aroe"
+version = "0.1.0"
+description = "AI Resource Orchestration Engine"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.32,<1",
+    "pydantic>=2.10,<3",
+    "httpx>=0.28,<1",
+    "psutil>=6.1,<8",
+    "nvidia-ml-py>=12,<14",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
