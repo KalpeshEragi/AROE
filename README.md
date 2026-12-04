@@ -33,6 +33,7 @@ The response has one run ID and a separate input item for the question and each 
 | [src/aroe/api](src/aroe/api/README.md) | FastAPI startup and HTTP endpoints. |
 | [src/aroe/config](src/aroe/config/README.md) | Deployment and app settings. |
 | [src/aroe/intake](src/aroe/intake/README.md) | Input validation, metadata, and run storage. |
+| [src/aroe/profiling](src/aroe/profiling/README.md) | Rules-based question profiling and manual examples. |
 | [src/aroe/resources](src/aroe/resources/README.md) | Shared snapshots, worker capacity, and monitoring. |
 | [src/aroe/integrations](src/aroe/integrations/README.md) | Ollama and machine telemetry adapters. |
 | [tests](tests/README.md) | Startup, refresh, and recovery checks. |
