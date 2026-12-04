@@ -59,9 +59,16 @@ class AppSettings(SettingsSection):
         return self
 
 
+class IntakeSettings(SettingsSection):
+    run_directory: Path = Path(".aroe/runs")
+    max_files: PositiveInt = 8
+    max_file_bytes: PositiveInt = 20 * 1024 * 1024
+
+
 class Settings(SettingsSection):
     deployment: DeploymentSettings
     app: AppSettings
+    intake: IntakeSettings = Field(default_factory=IntakeSettings)
 
 
 def load_settings() -> Settings:
