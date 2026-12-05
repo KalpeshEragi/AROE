@@ -1,6 +1,6 @@
 # Service tests
 
-Run `python -m unittest discover -s tests -v` from the repository root.
+From `ai/`, run `PYTHONPATH=src python -m unittest discover -s tests -v` without installing the package, or install with `python -m pip install -e .` first.
 
 | File | Purpose |
 | --- | --- |
