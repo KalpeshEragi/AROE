@@ -11,6 +11,16 @@
 | Dashboard | React, TypeScript, Vite, React Flow | Display concurrent runs, graph changes, resource assignments and reasons. |
 | Testing and measurement | pytest, httpx, time.perf_counter() | Test the API and resource contention. Measure per-run latency and compare against a fixed pipeline. |
 
+## Seven-module delivery scope
+
+| Modules | Technology and integration status |
+| --- | --- |
+| 1–2 | Existing FastAPI, TOML settings, psutil, NVML and Ollama telemetry. Extend intake and capability reporting for audio. |
+| 3 | Existing Python rules and optional Ollama classifier. Compare fine-tuned MiniLM, local Qwen and Gemini. Integrate Gemini behind the classifier interface after reconciling the other contributor’s branch. |
+| 4 | Planned pypdf page extraction and model-aware token counting. Record the estimator used when exact tokenization is unavailable. Use timestamped text from a speech-to-text adapter for audio. |
+| 5–6 | Python feasibility checks and typed graph nodes. Read deployment policy and telemetry, and compare candidate timings. Use SQLite FTS5 for page retrieval. |
+| 7 | asyncio scheduler and Ollama HTTP inference. Select and benchmark a timestamp-capable speech-to-text backend on the demo machine. Persist trace events in SQLite and stream graph updates to React Flow. |
+
 ## Setup checks
 
 1. Start the local API with one backend process. Verify a multipart request reaches the handler. Keep application-level model, tool and resource settings separate from per-run inputs and limits.
