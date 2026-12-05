@@ -11,5 +11,5 @@
 | Method | Path | Purpose | Inputs | Output |
 | --- | --- | --- | --- | --- |
 | GET | `/resources` | Inspect app policy and the latest shared resource snapshot. | None | HTTP 200 with `app` and `resources`. |
-| POST | `/runs` | Accept a question and preserve each uploaded PDF as a separate input. | Multipart `question` and optional repeated `files` fields. | HTTP 201 with `run_id` and `items`. HTTP 413 for file limits, 415 for an unsupported signature, and 422 for missing or empty inputs. |
+| POST | `/runs` | Accept a question and preserve each uploaded PDF, WAV, PNG, JPEG, MP4 video, or CSV as a separate input. | Multipart `question` and optional repeated `files` fields. | HTTP 201 with `run_id` and `items`. HTTP 413 for file limits, 415 for an unsupported or malformed format, and 422 for missing or empty inputs. |
 | GET | `/docs`, `/redoc`, `/openapi.json`, `/docs/oauth2-redirect` | Access FastAPI's generated documentation and Swagger redirect page. | No AROE inputs | Documentation HTML, OpenAPI JSON, or the redirect page. |

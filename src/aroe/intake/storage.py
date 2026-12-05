@@ -6,10 +6,18 @@ from uuid import UUID, uuid4
 
 from aroe.config.settings import IntakeSettings
 
-from .models import AcceptedRun, InputItem, PDFItem, RunManifest
-from .validation import InputLimitExceeded, describe_question, require_pdf
+from .models import AcceptedRun, Attachment, AttachmentItem, InputItem, RunManifest
+from .validation import InputLimitExceeded, describe_attachment, describe_question
 
 COPY_CHUNK_BYTES = 1024 * 1024
+ATTACHMENT_SUFFIXES = {
+    "application/pdf": ".pdf",
+    "audio/wav": ".wav",
+    "image/png": ".png",
+    "image/jpeg": ".jpg",
+    "video/mp4": ".mp4",
+    "text/csv": ".csv",
+}
 
 
 class RunStore:
@@ -29,24 +37,28 @@ class RunStore:
             staged = Path(temporary)
             items: list[InputItem] = [question_item]
             for filename, stream in uploads:
-                items.append(self._save_pdf(staged, filename, stream))
+                items.append(self._save_attachment(staged, filename, stream))
             run = AcceptedRun(run_id=run_id, items=tuple(items))
             manifest = RunManifest(run=run, question=question)
             (staged / "manifest.json").write_text(manifest.model_dump_json(), encoding="utf-8")
             staged.rename(self.root / str(run_id))
         return run
 
-    def _save_pdf(self, directory: Path, filename: str, stream: BinaryIO) -> PDFItem:
-        require_pdf(stream)
+    def _save_attachment(self, directory: Path, filename: str, stream: BinaryIO) -> Attachment:
         item_id = uuid4()
         size = 0
-        with (directory / f"{item_id}.pdf").open("xb") as target:
+        pending = directory / f"{item_id}.upload"
+        stream.seek(0)
+        with pending.open("x+b") as target:
             while chunk := stream.read(COPY_CHUNK_BYTES):
                 size += len(chunk)
                 if size > self.max_file_bytes:
                     raise InputLimitExceeded(f"Each file must be at most {self.max_file_bytes} bytes.")
                 target.write(chunk)
-        return PDFItem(item_id=item_id, filename=filename, size_bytes=size)
+            target.seek(0)
+            item = describe_attachment(target, item_id, filename, size)
+        pending.rename(directory / f"{item_id}{ATTACHMENT_SUFFIXES[item.format]}")
+        return item
 
     def load_manifest(self, run_id: UUID) -> RunManifest:
         path = self.root / str(run_id) / "manifest.json"
@@ -54,3 +66,13 @@ class RunStore:
 
     def open_pdf(self, run_id: UUID, item_id: UUID) -> BinaryIO:
         return (self.root / str(run_id) / f"{item_id}.pdf").open("rb")
+
+    def open_attachment(self, run_id: UUID, item_id: UUID) -> BinaryIO:
+        return self.attachment_path(run_id, item_id).open("rb")
+
+    def attachment_path(self, run_id: UUID, item_id: UUID) -> Path:
+        for item in self.load_manifest(run_id).run.items:
+            if isinstance(item, AttachmentItem) and item.item_id == item_id:
+                suffix = ATTACHMENT_SUFFIXES[item.format]
+                return self.root / str(run_id) / f"{item_id}{suffix}"
+        raise FileNotFoundError(f"No attachment {item_id} in run {run_id}.")

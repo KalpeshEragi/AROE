@@ -21,7 +21,7 @@ def create_run(
     question: Annotated[str, Form()],
     files: Annotated[list[UploadFile] | None, File()] = None,
 ) -> AcceptedRun:
-    uploads = [(upload.filename or "unnamed.pdf", upload.file) for upload in files or ()]
+    uploads = [(upload.filename or "unnamed", upload.file) for upload in files or ()]
     try:
         return request.app.state.run_store.accept(question, uploads)
     except InvalidInput as exc:

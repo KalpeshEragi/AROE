@@ -1,6 +1,6 @@
 # AROE
 
-AROE is an API-first service for orchestrating AI workloads. Module 1 loads one app's policy and tracks the deployment's shared resources.
+AROE is an API-first service for routing AI workloads across models and tools. The current API accepts text and mixed attachments and tracks the resources shared by local workers. The [execution plan](docs/EXECUTION_PLAN.md) describes how profiling, planning, and scheduling fit together.
 
 ## Run the API locally
 
@@ -24,7 +24,7 @@ Choose app model names that match your Ollama installation and put tool identifi
 curl.exe -X POST http://127.0.0.1:8000/runs -F "question=Does the amendment extend the deadline?" -F "files=@policy.pdf" -F "files=@amendment.pdf"
 ```
 
-The response has one run ID and a separate input item for the question and each PDF. Question-only submissions can omit `files`. The `[intake]` configuration defaults to eight files per request and 20 MiB per file. Accepted inputs stay on disk under `.aroe/runs` by default. Intake checks the PDF header. Module 4 will parse the document content.
+The response has one run ID and a separate input item for the question and each attachment. You can mix PDF, PCM WAV, PNG, JPEG, MP4 video, and UTF-8 CSV attachments, or omit `files` for a text-only submission. The `[intake]` configuration defaults to eight files per request and 20 MiB per file. Accepted originals stay on disk under `.aroe/runs` by default. See the [intake guide](src/aroe/intake/README.md) for the validation and metadata available for each format.
 
 Set `[profiling].classifier_model` in `aroe.toml` to configure the intent model used by the internal question profiler. Deployments can reuse an execution model or select a dedicated classifier. See the [profiling guide](src/aroe/profiling/README.md#use-an-intent-model).
 
